@@ -26,7 +26,7 @@ echo "[OK] pnpm найден: $(pnpm -v)"
 if [ ! -f "apps/web/.env.local" ]; then
   echo "[..] Создаю apps/web/.env.local из .env.example..."
   cp .env.example apps/web/.env.local
-  echo "[OK] Файл создан. Заполните ключи Supabase в apps/web/.env.local (см. НАЧНИ_ЗДЕСЬ.md)."
+  echo "[OK] Файл настроек создан (apps/web/.env.local)."
 else
   echo "[OK] apps/web/.env.local уже есть."
 fi
