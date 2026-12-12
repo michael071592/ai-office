@@ -1,0 +1,26 @@
+{
+  "name": "atrium",
+  "private": true,
+  "version": "0.0.1",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "turbo dev --filter=@atrium/web",
+    "dev:all": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css}\"",
+    "db:generate": "pnpm --filter @atrium/shared db:generate",
+    "db:migrate": "pnpm --filter @atrium/shared db:migrate"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "@eslint/js": "^9.28.0",
+    "typescript-eslint": "^8.33.1",
+    "eslint": "^9.28.0"
+  }
+}

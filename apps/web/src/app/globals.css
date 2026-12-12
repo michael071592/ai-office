@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-elev-2: var(--bg-elev-2);
+  --color-bg-hover: var(--bg-hover);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-accent: var(--accent);
+}
+
+:root {
+  /* Light theme */
+  --bg: #f6f7fb;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #f0f2f7;
+  --bg-hover: #e9ebf2;
+  --surface: #ffffff;
+  --border: #d9dce6;
+  --border-strong: #b9bfce;
+  --text: #1a1d27;
+  --text-muted: #5c6272;
+  --text-faint: #848a99;
+  --primary: #4f6df5;
+  --primary-hover: #3f5de0;
+  --primary-fg: #ffffff;
+  --danger: #dc3a4a;
+  --danger-fg: #ffffff;
+  --success: #1f9d63;
+  --warn: #d28a1a;
+  --accent: #7c5ce6;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark theme (default) */
+  --bg: #12141a;
+  --bg-elev: #191c24;
+  --bg-elev-2: #1f2330;
+  --bg-hover: #262b38;
+  --surface: #191c24;
+  --border: #2c3140;
+  --border-strong: #3f465a;
+  --text: #e7e9ef;
+  --text-muted: #a3a9b8;
+  --text-faint: #747c8f;
+  --primary: #6d8cff;
+  --primary-hover: #86a0ff;
+  --primary-fg: #0f1320;
+  --danger: #f06a7a;
+  --danger-fg: #1a0f12;
+  --success: #4cc38a;
+  --warn: #f0bf5f;
+  --accent: #a68bff;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar (subtle) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Utility for balanced panel scroll */
+.panel-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Kanban column */
+.kanban-col {
+  min-height: 120px;
+}
+
+/* Dialog backdrop */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
